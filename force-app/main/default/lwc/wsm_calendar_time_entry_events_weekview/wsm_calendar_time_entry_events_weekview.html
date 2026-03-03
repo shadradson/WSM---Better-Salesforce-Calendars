@@ -1,0 +1,74 @@
+<template>
+    <div class={containerCssClass}>
+
+        <!-- Theme toggle toolbar -->
+        <div class="week-toolbar">
+            <button class="theme-toggle-btn" onclick={handleThemeToggle}>{themeToggleLabel}</button>
+        </div>
+
+        <!-- Week grid -->
+        <div class="week-view"
+             onmousemove={handleMouseMove}
+             onmouseleave={handleDragCancel}>
+
+            <template for:each={weekDays} for:item="day">
+                <div key={day.key} class="day-col">
+
+                    <!-- Sticky day header -->
+                    <div class={day.headerCssClass}>
+                        <span class="day-label">{day.dateLabel}</span>
+                    </div>
+
+                    <!-- Day body: time blocks + floating event cards -->
+                    <div class="day-body">
+
+                        <!-- 15-minute time block stack (96 blocks = 24 hours) -->
+                        <template for:each={day.timeBlocks} for:item="block">
+                            <div key={block.key}
+                                 class={block.cssClass}
+                                 data-day-index={block.dayIndex}
+                                 data-block-index={block.blockIndex}
+                                 data-time-iso={block.timeIso}
+                                 onmousedown={handleMouseDown}
+                                 onmouseup={handleMouseUp}>
+
+                                <!-- Hour label — visible on day column hover only (CSS) -->
+                                <div lwc:if={block.isHourStart}>
+                                    <span class="hour-label">{block.timeLabel}</span>
+                                </div>
+
+                            </div>
+                        </template>
+
+                        <!-- Floating event cards — absolutely positioned over time blocks -->
+                        <div class="day-events-layer">
+                            <template for:each={day.eventCards} for:item="card">
+                                <div key={card.key}
+                                     class={card.cssClass}
+                                     style={card.style}
+                                     data-event-id={card.eventId}
+                                     data-day-index={card.dayIndex}
+                                     onmousedown={handleCardMouseDown}>
+
+                                    <span class="event-card-title">{card.title}</span>
+
+                                    <!-- Resize handle — only on draggable (unlinked) events -->
+                                    <div lwc:if={card.isDraggable}
+                                         class="event-card-resize-handle"
+                                         data-event-id={card.eventId}
+                                         data-day-index={card.dayIndex}
+                                         onmousedown={handleResizeMouseDown}>
+                                    </div>
+
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+
+                </div>
+            </template>
+
+        </div>
+    </div>
+</template>

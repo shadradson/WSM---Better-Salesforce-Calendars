@@ -35,6 +35,14 @@ Examples:
 - Label: `WSM - RTF - Account: Before Save Flow`
 - API Name: `WSM_RTF_Account_Before_Save_Flow`
 
+## Variable Names
+
+When making variable names in Lightning Web Component (LWC) JS / CSS:
+- **JavaScript:** `camelCase`
+- **CSS:** `kebab-case`
+- **`@api` LWC Input Variables:** `inc_VariableName` (inc = incoming)
+- **`@api` LWC Output Variables:** `out_VariableName` (out = output)
+
 ## Flow Versioning
 
 When deploying a new version of an existing flow:

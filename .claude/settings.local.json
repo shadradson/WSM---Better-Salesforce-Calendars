@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sf project deploy start --target-org \"Royal Personal Training Production\")"
+    ]
+  }
+}
